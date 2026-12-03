@@ -832,3 +832,37 @@ bare_lief_elf_dynamic_entry_run_path_set_run_path(
 
   entry->runpath(path);
 }
+
+static bare_lief_handle_t<ELF::DynamicEntryRpath>
+bare_lief_elf_dynamic_entry_rpath_create(
+  js_env_t *env,
+  js_receiver_t,
+  std::string path
+) {
+  bare_lief__check_c_string(env, path);
+
+  auto handle = new ELF::DynamicEntryRpath(path);
+
+  return bare_lief_handle_t<ELF::DynamicEntryRpath>(handle);
+}
+
+static std::string
+bare_lief_elf_dynamic_entry_rpath_get_rpath(
+  js_env_t *env,
+  js_receiver_t,
+  bare_lief_handle_t<ELF::DynamicEntryRpath> entry
+) {
+  return entry->rpath();
+}
+
+static void
+bare_lief_elf_dynamic_entry_rpath_set_rpath(
+  js_env_t *env,
+  js_receiver_t,
+  bare_lief_handle_t<ELF::DynamicEntryRpath> entry,
+  std::string path
+) {
+  bare_lief__check_c_string(env, path);
+
+  entry->rpath(path);
+}
