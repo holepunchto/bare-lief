@@ -101,6 +101,28 @@ test('ELF shared library, parse arm64', (t) => {
   t.ok(binary)
 })
 
+test('ELF shared library, rpath', (t) => {
+  const lib = require('./test/fixtures/shared-library/linux-arm64/liblib.so', {
+    with: { type: 'binary' }
+  })
+
+  let binary = ELF.Binary.parse(lib)
+
+  binary.addDynamicEntry(new ELF.DynamicEntry.RPath('/usr/lib'))
+
+  binary = ELF.Binary.parse(binary.toBuffer())
+
+  const rpath = binary.getDynamicEntry(ELF.DynamicEntry.TAG.RPATH)
+
+  t.is(rpath.rpath, '/usr/lib')
+
+  rpath.rpath = '$ORIGIN'
+
+  binary = ELF.Binary.parse(binary.toBuffer())
+
+  t.is(binary.getDynamicEntry(ELF.DynamicEntry.TAG.RPATH).rpath, '$ORIGIN')
+})
+
 test('PE delay-load library, imports', (t) => {
   const lib = require('./test/fixtures/delay-load/win32-x64/lib.dll', {
     with: { type: 'binary' }

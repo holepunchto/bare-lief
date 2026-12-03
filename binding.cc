@@ -144,6 +144,9 @@ bare_lief_exports(js_env_t *env, js_value_t *exports) {
   V("elfDynamicEntryRunPathCreate", bare_lief_elf_dynamic_entry_run_path_create)
   V("elfDynamicEntryRunPathGetRunPath", bare_lief_elf_dynamic_entry_run_path_get_run_path)
   V("elfDynamicEntryRunPathSetRunPath", bare_lief_elf_dynamic_entry_run_path_set_run_path)
+  V("elfDynamicEntryRpathCreate", bare_lief_elf_dynamic_entry_rpath_create)
+  V("elfDynamicEntryRpathGetRpath", bare_lief_elf_dynamic_entry_rpath_get_rpath)
+  V("elfDynamicEntryRpathSetRpath", bare_lief_elf_dynamic_entry_rpath_set_rpath)
 
   // PE
 
@@ -215,6 +218,7 @@ bare_lief_exports(js_env_t *env, js_value_t *exports) {
 
   V("ELF_DYNAMIC_ENTRY_TAG_NEEDED", ELF::DynamicEntry::TAG::NEEDED)
   V("ELF_DYNAMIC_ENTRY_TAG_SONAME", ELF::DynamicEntry::TAG::SONAME)
+  V("ELF_DYNAMIC_ENTRY_TAG_RPATH", ELF::DynamicEntry::TAG::RPATH)
   V("ELF_DYNAMIC_ENTRY_TAG_RUNPATH", ELF::DynamicEntry::TAG::RUNPATH)
 
   // PE
