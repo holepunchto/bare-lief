@@ -12,10 +12,8 @@ fetch_package("github:holepunchto/libjstl#7e31e67")
 set(LIEF_USE_CCACHE OFF)
 
 fetch_package(
-  "github:lief-project/LIEF#1.0.0"
+  "github:lief-project/LIEF#9ef0b7f"
   PATCHES
-    patches/001-macho-align-string-table.patch
-    patches/002-elf-align-added-segment.patch
     patches/003-elf-reserve-android-packed-relocations.patch
 )
 

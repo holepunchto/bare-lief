@@ -152,7 +152,7 @@ bare_lief_pe_import_get_name(
   js_receiver_t,
   bare_lief_handle_t<PE::Import> import
 ) {
-  return import->name();
+  return std::string(import->name());
 }
 
 static std::string
@@ -161,7 +161,7 @@ bare_lief_pe_delay_import_get_name(
   js_receiver_t,
   bare_lief_handle_t<PE::DelayImport> import
 ) {
-  return import->name();
+  return std::string(import->name());
 }
 
 static int64_t

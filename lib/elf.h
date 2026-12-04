@@ -771,7 +771,7 @@ bare_lief_elf_dynamic_shared_object_get_name(
   js_receiver_t,
   bare_lief_handle_t<ELF::DynamicSharedObject> entry
 ) {
-  return entry->name();
+  return std::string(entry->name());
 }
 
 static void
@@ -805,7 +805,7 @@ bare_lief_elf_dynamic_entry_library_get_name(
   js_receiver_t,
   bare_lief_handle_t<ELF::DynamicEntryLibrary> entry
 ) {
-  return entry->name();
+  return std::string(entry->name());
 }
 
 static void
@@ -839,7 +839,7 @@ bare_lief_elf_dynamic_entry_run_path_get_run_path(
   js_receiver_t,
   bare_lief_handle_t<ELF::DynamicEntryRunPath> entry
 ) {
-  return entry->runpath();
+  return std::string(entry->runpath());
 }
 
 static void
@@ -873,7 +873,7 @@ bare_lief_elf_dynamic_entry_rpath_get_rpath(
   js_receiver_t,
   bare_lief_handle_t<ELF::DynamicEntryRpath> entry
 ) {
-  return entry->rpath();
+  return std::string(entry->rpath());
 }
 
 static void
