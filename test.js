@@ -123,6 +123,20 @@ test('ELF shared library, rpath', (t) => {
   t.is(binary.getDynamicEntry(ELF.DynamicEntry.TAG.RPATH).rpath, '$ORIGIN')
 })
 
+test('ELF shared library, packed relocations shifted by an added segment', (t) => {
+  const lib = require('./test/fixtures/packed-relocations/android-arm/liblib.so', {
+    with: { type: 'binary' }
+  })
+
+  let binary = ELF.Binary.parse(lib)
+
+  binary.getDynamicEntry(ELF.DynamicEntry.TAG.SONAME).name = 'liblib.1.2.3.so'
+
+  binary = ELF.Binary.parse(binary.toBuffer())
+
+  t.is(binary.getDynamicEntry(ELF.DynamicEntry.TAG.SONAME).name, 'liblib.1.2.3.so')
+})
+
 test('PE delay-load library, imports', (t) => {
   const lib = require('./test/fixtures/delay-load/win32-x64/lib.dll', {
     with: { type: 'binary' }

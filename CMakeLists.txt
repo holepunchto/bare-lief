@@ -16,6 +16,7 @@ fetch_package(
   PATCHES
     patches/001-macho-align-string-table.patch
     patches/002-elf-align-added-segment.patch
+    patches/003-elf-reserve-android-packed-relocations.patch
 )
 
 add_bare_module(bare_lief)

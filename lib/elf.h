@@ -1,6 +1,8 @@
 #pragma once
 
+#include <fstream>
 #include <optional>
+#include <vector>
 
 #include <assert.h>
 #include <bare.h>
@@ -29,6 +31,21 @@ bare_lief_elf_binary_parse(
   return bare_lief_handle_t<ELF::Binary>(handle.release());
 }
 
+// LIEF reports a failed build only through its log, by producing no output.
+static std::vector<uint8_t>
+bare_lief__elf_binary_build(js_env_t *env, ELF::Binary &binary) {
+  auto buffer = binary.raw();
+
+  if (buffer.empty()) {
+    int err = js_throw_error(env, NULL, "Failed to build ELF binary");
+    assert(err == 0);
+
+    throw js_pending_exception;
+  }
+
+  return buffer;
+}
+
 static void
 bare_lief_elf_binary_write(
   js_env_t *env,
@@ -38,7 +55,11 @@ bare_lief_elf_binary_write(
 ) {
   bare_lief__check_c_string(env, path);
 
-  binary->write(path);
+  auto buffer = bare_lief__elf_binary_build(env, *binary);
+
+  std::ofstream file(path, std::ios::binary | std::ios::trunc);
+
+  file.write(reinterpret_cast<const char *>(buffer.data()), buffer.size());
 }
 
 static js_arraybuffer_t
@@ -49,7 +70,7 @@ bare_lief_elf_binary_get_raw(
 ) {
   int err;
 
-  auto buffer = binary->raw();
+  auto buffer = bare_lief__elf_binary_build(env, *binary);
 
   js_arraybuffer_t result;
   err = js_create_arraybuffer(env, buffer, result);
