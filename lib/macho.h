@@ -465,7 +465,7 @@ bare_lief_macho_dylib_command_get_name(
   js_receiver_t,
   bare_lief_handle_t<MachO::DylibCommand> command
 ) {
-  return command->name();
+  return std::string(command->name());
 }
 
 static void
@@ -499,7 +499,7 @@ bare_lief_macho_rpath_command_get_path(
   js_receiver_t,
   bare_lief_handle_t<MachO::RPathCommand> command
 ) {
-  return command->path();
+  return std::string(command->path());
 }
 
 static void
